@@ -36,6 +36,10 @@ def main():
             item.draw(screen)
         delta_time = clock.tick(60) / 1000
         updatable.update(delta_time)
+        for item in asteroids:
+            if item.collides_with(player):
+                print("Game over!")
+                return
         pygame.display.flip()
 
 if __name__ == "__main__":
