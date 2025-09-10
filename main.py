@@ -46,7 +46,7 @@ def main():
             for bullet in bullets:
                 if bullet.collides_with(asteroid):
                     bullet.kill()
-                    asteroid.kill()
+                    asteroid.split()
 
         pygame.display.flip()
 
