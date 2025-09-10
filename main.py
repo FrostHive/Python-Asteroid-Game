@@ -6,16 +6,19 @@ from asteroidfield import AsteroidField
 from constants import *
 from player import Player
 from asteroid import Asteroid
+from shot import Shot
 def main():
     pygame.init()
 
     updatable = pygame.sprite.Group()
     drawable = pygame.sprite.Group()
     asteroids = pygame.sprite.Group()
+    bullets = pygame.sprite.Group()
 
     Player.containers = (updatable, drawable)
     Asteroid.containers = (asteroids, updatable, drawable)
     AsteroidField.containers = (updatable)
+    Shot.containers = (bullets, updatable, drawable)
 
     clock = pygame.time.Clock()
     screen = pygame.display.set_mode((SCREEN_WIDTH, SCREEN_HEIGHT))
@@ -36,10 +39,15 @@ def main():
             item.draw(screen)
         delta_time = clock.tick(60) / 1000
         updatable.update(delta_time)
-        for item in asteroids:
-            if item.collides_with(player):
+        for asteroid in asteroids:
+            if asteroid.collides_with(player):
                 print("Game over!")
                 return
+            for bullet in bullets:
+                if bullet.collides_with(asteroid):
+                    bullet.kill()
+                    asteroid.kill()
+
         pygame.display.flip()
 
 if __name__ == "__main__":
